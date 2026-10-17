@@ -73,11 +73,15 @@ compiler.
 ## Install
 
 ```bash
-cmake --install build --prefix ~/.local
+./install.sh              # ~/.local, no root   (--system for /usr/local)
+./uninstall.sh            # same flag; --purge also deletes stats/skins/logs
 ```
 
-installs the binary, the `.desktop` launcher, the icon, and the AppStream
-metadata into the XDG data directories GNOME already searches.
+`install.sh` builds a Release copy in `build-release/`, installs the binary,
+the `.desktop` launcher, the icon, and the AppStream metadata into the XDG
+data directories GNOME already searches, and refreshes the icon cache and
+desktop database. The manual equivalent is
+`cmake --install build --prefix ~/.local`.
 
 ## Application ID
 
