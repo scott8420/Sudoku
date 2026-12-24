@@ -2,6 +2,7 @@
 # Sudoku install script -- native (non-Flatpak) install.
 #
 # Usage:  ./install.sh            # user install into ~/.local (no root)
+#   ./install.sh --release   the same: this always builds a release
 #         ./install.sh --system   # system install into /usr/local (sudo)
 #
 # Builds a Release copy in ./build-release (your Debug ./build is left alone),
@@ -13,12 +14,18 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
+# This always builds a release; --release is accepted so every app's installer
+# takes the same option.
+rel_args=()
+for a in "$@"; do if [ "$a" != --release ]; then rel_args+=("$a"); fi; done
+set -- ${rel_args[@]+"${rel_args[@]}"}
+
 PREFIX="$HOME/.local"
 SUDO=""
 case "${1:-}" in
     "")        ;;
     --system)  PREFIX="/usr/local"; SUDO="sudo" ;;
-    -h|--help) sed -n '2,10p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,11p' "$0"; exit 0 ;;
     *)         echo "Unknown option: $1 (try --help)" >&2; exit 1 ;;
 esac
 
