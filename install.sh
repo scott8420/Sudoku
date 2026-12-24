@@ -55,6 +55,9 @@ cmake --build "$BUILD_DIR" -- -j"$(nproc)"
 
 # ── Install ───────────────────────────────────────────────────────────────────
 $SUDO cmake --install "$BUILD_DIR" --prefix "$PREFIX"
+# The launcher runs the program by its full path: GNOME hides a launcher whose
+# program isn't on the desktop's own PATH, and that often lacks ~/.local/bin.
+$SUDO sed -i "s|^Exec=.*|Exec=$PREFIX/bin/sudoku|" "$DATA/applications/$APP_ID.desktop"
 
 # ── Refresh caches ────────────────────────────────────────────────────────────
 # A user hicolor dir usually has no index.theme; gtk4-update-icon-cache refuses
@@ -82,8 +85,8 @@ echo "  $DATA/metainfo/$APP_ID.metainfo.xml"
 case ":$PATH:" in
     *":$PREFIX/bin:"*) ;;
     *) echo ""
-       echo "Note: $PREFIX/bin is not on your PATH; the launcher's Exec=sudoku won't resolve"
-       echo "      until it is. Add it in ~/.bashrc (or log out/in on Fedora)." ;;
+       echo "Note: $PREFIX/bin is not on your PATH. The app grid works regardless;"
+       echo "      add it in ~/.bashrc to type 'sudoku' in a terminal." ;;
 esac
 echo ""
 echo "If the icon doesn't show in the app grid yet, log out and back in."
